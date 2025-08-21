@@ -41,6 +41,7 @@ import ProductService from '../Service/ProductService'
 
       console.log(product)
       ProductService.insertProduct(product);
+      this.props.history.push('/');
 
     }
   render() {

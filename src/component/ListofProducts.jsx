@@ -22,13 +22,22 @@ import ProductService from '../Service/ProductService';
 
     this.props.history.push('/addproduct');
    }
+   view(id){
+    this.props.history.push(`/viewProduct/${id}`);
+   }
+     delete(id){
+    this.props.history.push(`/deleteProduct/${id}`);
+   }
+     update(id){
+    this.props.history.push(`/UpdateProduct/${id}`);
+   }
 
   render() {
     return (
       <div>
         <h1 classname='text-centre'>List Of products </h1>
-        <button className='btn btn-secondary' onClick={this.addProduct}>Add Product</button>
-            <table class="table table-striped table-dark">
+        <button className='btn btn-primary' onClick={this.addProduct}>Add Product</button>
+            <table class="table table-striped table-striped">
                 <thead>
                     <tr>
                         <th scope="col">Product ID</th>
@@ -46,8 +55,18 @@ import ProductService from '../Service/ProductService';
                             <td>{product.price}</td>
                             <td>{product.quantity}</td>
 
+                            <td>
 
-                        </tr>
+                            <button className="btn btn-info" onClick={()=>this.view(product.id)}>View Product</button>
+                            <button className="btn btn-secondary" onClick={()=>this.delete(product.id)}>Delete Product</button>
+                            <button className="btn btn-secondary" onClick={()=>this.update(product.id)}>Update Product</button>
+
+
+
+                            </td>
+
+
+                        </tr> 
                        )
                     
                     }
